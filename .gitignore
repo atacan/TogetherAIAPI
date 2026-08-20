@@ -9,8 +9,16 @@ xcuserdata/
 # Environment files (keep .env.example, ignore actual .env)
 .env
 **.env
+.env.*
+!.env.example
 .envrc
 **.envrc
+
+# Common credential files
+*.key
+*.pem
+*.p12
+credentials.json
 
 # macOS
 .DS_Store
@@ -29,3 +37,6 @@ venv/
 *.swp
 *.tmp
 *~
+# Secret scanning reports
+gitleaks-report.json
+trufflehog-report.json
