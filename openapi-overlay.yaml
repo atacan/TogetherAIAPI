@@ -50,5 +50,5 @@ actions:
     update:
       AudioTranscriptionResponse:
         oneOf:
-            - $ref: '#/components/schemas/AudioTranscriptionJsonResponse'
             - $ref: '#/components/schemas/AudioTranscriptionVerboseJsonResponse'
+            - $ref: '#/components/schemas/AudioTranscriptionJsonResponse'

@@ -20939,5 +20939,5 @@ components:
                     description: The ID of the authenticated user, if available.
         AudioTranscriptionResponse:
             oneOf:
-                - $ref: '#/components/schemas/AudioTranscriptionJsonResponse'
                 - $ref: '#/components/schemas/AudioTranscriptionVerboseJsonResponse'
+                - $ref: '#/components/schemas/AudioTranscriptionJsonResponse'
