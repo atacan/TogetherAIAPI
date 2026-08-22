@@ -42,3 +42,4 @@ gitleaks-report.json
 trufflehog-report.json
 
 *.wav
+*.log
