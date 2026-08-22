@@ -21967,41 +21967,6 @@ public enum Components {
             case max_speakers(OpenAPIRuntime.MultipartPart<Components.Schemas.AudioTranscriptionRequest.max_speakersPayload>)
             case undocumented(OpenAPIRuntime.MultipartRawPart)
         }
-        /// - Remark: Generated from `#/components/schemas/AudioTranscriptionResponse`.
-        @frozen public enum AudioTranscriptionResponse: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AudioTranscriptionResponse/case1`.
-            case AudioTranscriptionJsonResponse(Components.Schemas.AudioTranscriptionJsonResponse)
-            /// - Remark: Generated from `#/components/schemas/AudioTranscriptionResponse/case2`.
-            case AudioTranscriptionVerboseJsonResponse(Components.Schemas.AudioTranscriptionVerboseJsonResponse)
-            public init(from decoder: any Swift.Decoder) throws {
-                var errors: [any Swift.Error] = []
-                do {
-                    self = .AudioTranscriptionJsonResponse(try .init(from: decoder))
-                    return
-                } catch {
-                    errors.append(error)
-                }
-                do {
-                    self = .AudioTranscriptionVerboseJsonResponse(try .init(from: decoder))
-                    return
-                } catch {
-                    errors.append(error)
-                }
-                throw Swift.DecodingError.failedToDecodeOneOfSchema(
-                    type: Self.self,
-                    codingPath: decoder.codingPath,
-                    errors: errors
-                )
-            }
-            public func encode(to encoder: any Swift.Encoder) throws {
-                switch self {
-                case let .AudioTranscriptionJsonResponse(value):
-                    try value.encode(to: encoder)
-                case let .AudioTranscriptionVerboseJsonResponse(value):
-                    try value.encode(to: encoder)
-                }
-            }
-        }
         /// - Remark: Generated from `#/components/schemas/AudioTranscriptionJsonResponse`.
         public struct AudioTranscriptionJsonResponse: Codable, Hashable, Sendable {
             /// The transcribed text
@@ -31311,6 +31276,41 @@ public enum Components {
                 case organization_id
                 case organization_name
                 case user_id
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/AudioTranscriptionResponse`.
+        @frozen public enum AudioTranscriptionResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AudioTranscriptionResponse/case1`.
+            case AudioTranscriptionJsonResponse(Components.Schemas.AudioTranscriptionJsonResponse)
+            /// - Remark: Generated from `#/components/schemas/AudioTranscriptionResponse/case2`.
+            case AudioTranscriptionVerboseJsonResponse(Components.Schemas.AudioTranscriptionVerboseJsonResponse)
+            public init(from decoder: any Swift.Decoder) throws {
+                var errors: [any Swift.Error] = []
+                do {
+                    self = .AudioTranscriptionJsonResponse(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
+                    self = .AudioTranscriptionVerboseJsonResponse(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    type: Self.self,
+                    codingPath: decoder.codingPath,
+                    errors: errors
+                )
+            }
+            public func encode(to encoder: any Swift.Encoder) throws {
+                switch self {
+                case let .AudioTranscriptionJsonResponse(value):
+                    try value.encode(to: encoder)
+                case let .AudioTranscriptionVerboseJsonResponse(value):
+                    try value.encode(to: encoder)
+                }
             }
         }
     }

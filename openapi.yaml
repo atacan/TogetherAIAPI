@@ -16893,10 +16893,6 @@ components:
                 max_speakers:
                     type: integer
                     description: Maximum number of speakers expected in the audio. Used to improve diarization accuracy when the approximate number of speakers is known.
-        AudioTranscriptionResponse:
-            oneOf:
-                - $ref: '#/components/schemas/AudioTranscriptionJsonResponse'
-                - $ref: '#/components/schemas/AudioTranscriptionVerboseJsonResponse'
         AudioTranscriptionJsonResponse:
             type: object
             required:
@@ -20941,3 +20937,7 @@ components:
                 user_id:
                     type: string
                     description: The ID of the authenticated user, if available.
+        AudioTranscriptionResponse:
+            oneOf:
+                - $ref: '#/components/schemas/AudioTranscriptionJsonResponse'
+                - $ref: '#/components/schemas/AudioTranscriptionVerboseJsonResponse'

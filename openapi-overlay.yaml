@@ -44,3 +44,11 @@ info:
 actions:
   - target: "$.components.schemas.GPUClusterCreateRequest.anyOf"
     remove: true
+  - target: "$.components.schemas.AudioTranscriptionResponse"
+    remove: true
+  - target: "$.components.schemas"
+    update:
+      AudioTranscriptionResponse:
+        oneOf:
+            - $ref: '#/components/schemas/AudioTranscriptionJsonResponse'
+            - $ref: '#/components/schemas/AudioTranscriptionVerboseJsonResponse'
