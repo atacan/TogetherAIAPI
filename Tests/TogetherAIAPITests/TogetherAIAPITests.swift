@@ -9,10 +9,12 @@ import UsefulThings
 @preconcurrency import struct Foundation.URL
 @preconcurrency import struct Foundation.Data
 @preconcurrency import struct Foundation.Date
+@preconcurrency import class Foundation.JSONDecoder
 #else
 import struct Foundation.URL
 import struct Foundation.Data
 import struct Foundation.Date
+import class Foundation.JSONDecoder
 #endif
 
 struct TogetherAIAPITests {
@@ -112,6 +114,55 @@ struct TogetherAIAPITests {
         // Accessing the typed JSON body verifies that the endpoint returned a
         // documented chat completion response rather than an error payload.
         dump(try successfulResponse.body.json)
+    }
+
+    /// Regression test: the upstream spec marks `prompt` as required on
+    /// `ChatCompletionResponse`, but Together only returns it when `echo`
+    /// is true. A response without it must still decode.
+    @Test func decodingChatCompletionResponseWithoutPrompt() throws {
+        let json = """
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "matched_stop": 200006,
+              "message": {
+                "content": "Transcribed text.",
+                "reasoning_content": "Reasoning.",
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1787409070,
+          "id": "e4ee422c-aws_ec1",
+          "model": "thinkingmachines/Inkling-Small",
+          "object": "chat.completion",
+          "system_fingerprint": "default",
+          "usage": {
+            "completion_tokens": 157,
+            "completion_tokens_details": {
+              "reasoning_tokens": 27
+            },
+            "prompt_tokens": 1225,
+            "prompt_tokens_details": {
+              "cached_tokens": 1152
+            },
+            "total_tokens": 1382
+          }
+        }
+        """
+
+        let response = try JSONDecoder().decode(
+            Components.Schemas.ChatCompletionResponse.self,
+            from: Data(json.utf8)
+        )
+
+        #expect(response.prompt == nil)
+        #expect(response.id == "e4ee422c-aws_ec1")
+        #expect(response.model == "thinkingmachines/Inkling-Small")
+        #expect(response.choices.first?.message?.content == "Transcribed text.")
+        #expect(response.usage?.total_tokens == 1382)
     }
 
     private func togetherAPIKey() -> String? {
