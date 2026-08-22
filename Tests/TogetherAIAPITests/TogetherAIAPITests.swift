@@ -65,6 +65,55 @@ struct TogetherAIAPITests {
         }
     }
 
+    @Test func chatCompletionsWithInputAudio() async throws {
+        let apiKey = togetherAPIKey()!
+
+        let client = Client(
+            serverURL: URL(string: "https://api.together.ai/v1")!,
+            transport: AsyncHTTPClientTransport(),
+            middlewares: [AuthenticationMiddleware(apiKey: apiKey)]
+        )
+
+        let request = Operations.chat_hyphen_completions.Input(
+            body: .json(
+                Components.Schemas.ChatCompletionRequest(
+                    messages: [
+                        .ChatCompletionUserMessageParam(
+                            .init(
+                                content: .ChatCompletionUserMessageContentMultimodal([
+                                    .case1(
+                                        .init(
+                                            _type: .text,
+                                            text: "Can you transcribe this voice recording?"
+                                        )
+                                    ),
+                                    .case5(
+                                        .init(
+                                            _type: .input_audio,
+                                            input_audio: .init(
+                                                data: Base64EncodedData(try audioFileData()),
+                                                format: .wav
+                                            )
+                                        )
+                                    ),
+                                ]),
+                                role: .user
+                            )
+                        )
+                    ],
+                    model: "thinkingmachines/Inkling-Small"
+                )
+            )
+        )
+
+        let response = try await client.chat_hyphen_completions(request)
+        let successfulResponse = try response.ok
+
+        // Accessing the typed JSON body verifies that the endpoint returned a
+        // documented chat completion response rather than an error payload.
+        dump(try successfulResponse.body.json)
+    }
+
     private func togetherAPIKey() -> String? {
         let envFileURL = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()

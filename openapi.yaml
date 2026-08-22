@@ -16537,6 +16537,7 @@ components:
                                 data:
                                     type: string
                                     description: The base64 encoded audio data
+                                    contentEncoding: base64
                                 format:
                                     type: string
                                     description: The format of the audio data
@@ -16648,7 +16649,6 @@ components:
                 - created
                 - model
                 - object
-                - prompt
         ChatCompletionStream:
             oneOf:
                 - $ref: '#/components/schemas/ChatCompletionEvent'

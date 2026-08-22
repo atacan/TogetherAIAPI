@@ -21013,7 +21013,7 @@ public enum Components {
                     /// The base64 encoded audio data
                     ///
                     /// - Remark: Generated from `#/components/schemas/ChatCompletionUserMessageContentMultimodal/case5/input_audio/data`.
-                    public var data: Swift.String
+                    public var data: OpenAPIRuntime.Base64EncodedData
                     /// The format of the audio data
                     ///
                     /// - Remark: Generated from `#/components/schemas/ChatCompletionUserMessageContentMultimodal/case5/input_audio/format`.
@@ -21030,7 +21030,7 @@ public enum Components {
                     ///   - data: The base64 encoded audio data
                     ///   - format: The format of the audio data
                     public init(
-                        data: Swift.String,
+                        data: OpenAPIRuntime.Base64EncodedData,
                         format: Components.Schemas.ChatCompletionUserMessageContentMultimodalPayload.Case5Payload.input_audioPayload.formatPayload
                     ) {
                         self.data = data
@@ -21326,7 +21326,7 @@ public enum Components {
             /// When `echo` is true, the prompt is included in the response. Additionally, when `logprobs` is also provided, log probability information is provided on the prompt.
             ///
             /// - Remark: Generated from `#/components/schemas/ChatCompletionResponse/prompt`.
-            public var prompt: Components.Schemas.PromptPart
+            public var prompt: Components.Schemas.PromptPart?
             /// The object type, which is always `chat.completion`.
             ///
             /// - Remark: Generated from `#/components/schemas/ChatCompletionResponse/object`.
@@ -21350,7 +21350,7 @@ public enum Components {
                 usage: Components.Schemas.UsageData? = nil,
                 created: Swift.Int,
                 model: Swift.String,
-                prompt: Components.Schemas.PromptPart,
+                prompt: Components.Schemas.PromptPart? = nil,
                 object: OpenAPIRuntime.OpenAPIValueContainer,
                 warnings: [Components.Schemas.InferenceWarning]? = nil
             ) {
