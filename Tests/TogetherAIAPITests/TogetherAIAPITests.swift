@@ -1,9 +1,10 @@
+import OpenAPIAsyncHTTPClient
+import OpenAPIRuntime
 import Testing
 import TogetherAIAPI
 import TogetherAIAPITypes
-import OpenAPIAsyncHTTPClient
-import OpenAPIRuntime
 import UsefulThings
+
 #if os(Linux)
 @preconcurrency import struct Foundation.URL
 @preconcurrency import struct Foundation.Data
@@ -16,10 +17,7 @@ import struct Foundation.Date
 
 struct TogetherAIAPITests {
     @Test func audioTranscriptions() async throws {
-        guard let apiKey = togetherAPIKey() else {
-            // Configure TOGETHER_API_KEY in the environment or in .env to run this live test.
-            return
-        }
+        let apiKey = togetherAPIKey()!
 
         let client = Client(
             serverURL: URL(string: "https://api.together.ai/v1")!,
@@ -32,7 +30,11 @@ struct TogetherAIAPITests {
                 MultipartBody([
                     .file(
                         .init(
-                            payload: .init(body: HTTPBody(silentWAV())),
+                            payload: .init(
+                                body: HTTPBody(
+                                    try audioFileData()
+                                )
+                            ),
                             filename: "silence.wav"
                         )
                     ),
@@ -51,10 +53,10 @@ struct TogetherAIAPITests {
         // Accessing the typed JSON body verifies that the endpoint returned a
         // documented transcription response rather than an error payload.
         switch try successfulResponse.body.json {
-        case let .AudioTranscriptionJsonResponse(value):
-            _ = value.text
-        case let .AudioTranscriptionVerboseJsonResponse(value):
-            _ = value.text
+        case .AudioTranscriptionJsonResponse(let value):
+            dump(value)
+        case .AudioTranscriptionVerboseJsonResponse(let value):
+            dump(value)
         }
     }
 
@@ -77,6 +79,15 @@ struct TogetherAIAPITests {
         return nil
     }
 
+    private func audioFileData() throws -> Data {
+        let audioFileURL = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("60s_speech.wav")
+        return try Data(contentsOf: audioFileURL)
+    }
+
     private func silentWAV() -> [UInt8] {
         let sampleRate: UInt32 = 16_000
         let sampleData = [UInt8](repeating: 0, count: Int(sampleRate))
@@ -87,12 +98,12 @@ struct TogetherAIAPITests {
         wav.append(contentsOf: "WAVE".utf8)
         wav.append(contentsOf: "fmt ".utf8)
         appendLittleEndian(UInt32(16), to: &wav)
-        appendLittleEndian(UInt16(1), to: &wav) // PCM
-        appendLittleEndian(UInt16(1), to: &wav) // mono
+        appendLittleEndian(UInt16(1), to: &wav)  // PCM
+        appendLittleEndian(UInt16(1), to: &wav)  // mono
         appendLittleEndian(sampleRate, to: &wav)
-        appendLittleEndian(sampleRate * 2, to: &wav) // byte rate
-        appendLittleEndian(UInt16(2), to: &wav) // block alignment
-        appendLittleEndian(UInt16(16), to: &wav) // bits per sample
+        appendLittleEndian(sampleRate * 2, to: &wav)  // byte rate
+        appendLittleEndian(UInt16(2), to: &wav)  // block alignment
+        appendLittleEndian(UInt16(16), to: &wav)  // bits per sample
         wav.append(contentsOf: "data".utf8)
         appendLittleEndian(UInt32(sampleData.count), to: &wav)
         wav.append(contentsOf: sampleData)
