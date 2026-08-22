@@ -40,7 +40,12 @@ struct TogetherAIAPITests {
                     ),
                     .model(
                         .init(
-                            payload: .init(body: HTTPBody("openai/whisper-large-v3"))
+                            payload: .init(
+                                body: HTTPBody(
+                                    // "openai/whisper-large-v3"
+                                    "nvidia/parakeet-tdt-0.6b-v3"
+                                )
+                            )
                         )
                     ),
                 ])
